@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datasheets | ElectroMart</title>
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo.png" alt="ElectroMart Logo" class="logo-img">
+            ELECTRO<span>MART</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Components</a>
+            <a href="datasheets.html" class="active">Datasheets</a>
+            <a href="support.html">Support</a>
+        </nav>
+        <div class="nav-controls">
+            <button class="icon-btn" id="themeBtn" title="Toggle Dark Mode">☀️</button>
+            <button class="icon-btn" id="cartBtn" title="View Cart">
+                🛒
+                <span class="cart-badge">0</span>
+            </button>
+            <a href="login.html" class="btn-login-nav">Login</a>
+        </div>
+    </header>
+
+    <section class="hero subpage-hero">
+        <h1>Technical Documentation</h1>
+        <p>Comprehensive datasheets and specifications for all our components.</p>
+    </section>
+
+    <div class="container">
+        <div class="card" style="text-align: left; max-width: 1000px; margin: 0 auto;">
+            <h2>Available Datasheets</h2>
+            <p>Download PDF specifications for your projects.</p>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Component Model</th>
+                        <th>Type</th>
+                        <th>Key Specs</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Arduino Uno R3</strong></td>
+                        <td>Microcontroller</td>
+                        <td>ATmega328P, 16MHz, 2KB SRAM</td>
+                        <td><a href="https://store.arduino.cc/products/arduino-uno-rev3" target="_blank"
+                                style="color: var(--primary); font-weight:600;">View Manufacturer</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ESP32 Dev Module</strong></td>
+                        <td>SoC Module</td>
+                        <td>Wi-Fi + BT, Dual Core 240MHz</td>
+                        <td><a href="https://www.espressif.com/en/products/socs/esp32" target="_blank"
+                                style="color: var(--primary); font-weight:600;">View Manufacturer</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Raspberry Pi 4 Model B</strong></td>
+                        <td>SBC / Computer</td>
+                        <td>Quad-Core 64-bit, 4GB RAM, 4K</td>
+                        <td><a href="https://www.raspberrypi.com/products/raspberry-pi-4-model-b/" target="_blank"
+                                style="color: var(--primary); font-weight:600;">View Manufacturer</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>DHT11 / DHT22</strong></td>
+                        <td>Sensor</td>
+                        <td>Temp & Humidity, Digital Output</td>
+                        <td><a href="https://www.adafruit.com/product/386" target="_blank"
+                                style="color: var(--primary); font-weight:600;">View Manufacturer</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>HC-SR04</strong></td>
+                        <td>Sensor</td>
+                        <td>Ultrasonic Distance, 2cm-400cm</td>
+                        <td><a href="https://www.sparkfun.com/products/15569" target="_blank"
+                                style="color: var(--primary); font-weight:600;">View Manufacturer</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>0.96" OLED Display</strong></td>
+                        <td>Display</td>
+                        <td>128x64 px, I2C Interface</td>
+                        <td><a href="https://www.adafruit.com/category/63" target="_blank"
+                                style="color: var(--primary); font-weight:600;">View Manufacturer</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>L298N Motor Driver</strong></td>
+                        <td>Module</td>
+                        <td>Dual H-Bridge, 2A per channel</td>
+                        <td><a href="https://www.sparkfun.com/products/9670" target="_blank"
+                                style="color: var(--primary); font-weight:600;">View Manufacturer</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SG90 Micro Servo</strong></td>
+                        <td>Actuator</td>
+                        <td>1.8kg-cm Torque, 180° Rotation</td>
+                        <td><a href="https://www.towerpro.com.tw/product/sg90-7/" target="_blank"
+                                style="color: var(--primary); font-weight:600;">View Manufacturer</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SIM800L GSM Module</strong></td>
+                        <td>Communication</td>
+                        <td>GPRS/GSM, Micro SIM Support</td>
+                        <td><a href="https://www.adafruit.com/product/1946" target="_blank"
+                                style="color: var(--primary); font-weight:600;">View Manufacturer</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>BMP180 Barometric</strong></td>
+                        <td>Sensor</td>
+                        <td>Pressure, Altitude, I2C</td>
+                        <td><a href="https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/"
+                                target="_blank" style="color: var(--primary); font-weight:600;">View Manufacturer</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="checkout-panel" id="cartPanel">
+        <h3>Your Shopping Cart</h3>
+        <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;">
+
+        <div id="cartItems" style="margin-bottom: 20px;">
+            <p style="text-align:center; color:#94a3b8; font-style:italic;">Your cart is empty.</p>
+        </div>
+
+        <div id="wishlistSection" style="margin-bottom: 20px; display: none;">
+            <h3>Your Wishlist</h3>
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 10px 0;">
+            <div id="wishlistItems"></div>
+        </div>
+
+        <div class="tracking-section">
+            <h4 style="margin-bottom: 10px;">Track Order</h4>
+            <div class="tracking-input-group">
+                <input type="text" id="trackingInput" class="tracking-input" placeholder="Order ID">
+                <button class="btn-track" onclick="trackOrder()">Track</button>
+            </div>
+            <div id="trackingResult"></div>
+        </div>
+
+        <div style="margin-top: auto;">
+            <p style="font-size: 1.1rem; font-weight: bold; display: flex; justify-content: space-between;">
+                Total Items: <span id="cartCount">0</span>
+            </p>
+            <p
+                style="font-size: 1.2rem; font-weight: 800; display: flex; justify-content: space-between; margin-bottom: 20px;">
+                Total Price: <span>₹<span id="cartTotal">0</span></span>
+            </p>
+
+            <button class="btn-add" style="width:100%; margin-bottom: 10px;">Checkout Now</button>
+            <button onclick="toggleCart()"
+                style="width:100%; border:none; background:none; cursor:pointer; color:#ef4444; font-weight: 500;">Close
+                Cart</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <img src="images/logo.png" alt="ElectroMart Logo" class="logo-img">
+                    ELECTRO<span>MART</span>
+                </div>
+                <p>Leading the revolution in electronic components distribution for makers, engineers, and creators
+                    worldwide.</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="products.html">Components</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="datasheets.html">Datasheets</a></li>
+                        <li><a href="support.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="index.html">About Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 ElectroMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

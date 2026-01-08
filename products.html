@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Components | ElectroMart</title>
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo.png" alt="ElectroMart Logo" class="logo-img">
+            ELECTRO<span>MART</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html" class="active">Components</a>
+            <a href="datasheets.html">Datasheets</a>
+            <a href="support.html">Support</a>
+        </nav>
+        <div class="nav-controls">
+            <button class="icon-btn" id="themeBtn" title="Toggle Dark Mode">☀️</button>
+            <button class="icon-btn" id="cartBtn" title="View Cart">
+                🛒
+                <span class="cart-badge">0</span>
+            </button>
+            <a href="login.html" class="btn-login-nav">Login</a>
+        </div>
+    </header>
+
+    <section class="hero subpage-hero">
+        <h1>Explore Components</h1>
+        <p>Find the perfect parts for your next innovation.</p>
+    </section>
+
+    <div class="container" id="products">
+
+        <div class="search-wrapper" style="max-width: 600px; margin: 0 auto 40px; position: relative;">
+            <input type="text" id="searchInput" placeholder="Search components (e.g., ESP32, Relay)..."
+                style="width: 100%; padding: 15px 20px; border-radius: 30px; border: 1px solid #cbd5e1; font-size: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); outline: none;">
+            <span
+                style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: #94a3b8;">🔍</span>
+        </div>
+
+        <div class="product-grid">
+            <div class="card" data-price="450">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/ESP32.jpg" alt="ESP32">
+                <h3>ESP32 Dev Module</h3>
+                <p>Wi-Fi + BT Dual-Core MCU</p>
+                <p><strong>₹450</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <div class="card" data-price="120">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/sr04.jpeg" alt="Ultrasonic">
+                <h3>HC-SR04 Sensor</h3>
+                <p>Ultrasonic Distance Sensor</p>
+                <p><strong>₹120</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <div class="card" data-price="899">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Arduino.jpg" alt="Arduino">
+                <h3>Arduino Uno R3</h3>
+                <p>ATmega328P Microcontroller</p>
+                <p><strong>₹899</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <div class="card" data-price="55">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/relay.jpeg" alt="Relay">
+                <h3>5V Relay Module</h3>
+                <p>Single Channel 10A</p>
+                <p><strong>₹55</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <div class="card" data-price="250">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/servo.jpeg" alt="Servo">
+                <h3>SG90 Micro Servo</h3>
+                <p>180 Degree Rotation</p>
+                <p><strong>₹250</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <div class="card" data-price="499">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/ras.png" alt="Raspberry Pi Pico">
+                <h3>Raspberry Pi Pico</h3>
+                <p>RP2040 Dual Core ARM</p>
+                <p><strong>₹499</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <!-- Microcontrollers -->
+            <div class="card" data-price="250">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/NodeMCU.jpg" alt="NodeMCU">
+                <h3>NodeMCU ESP8266</h3>
+                <p>Wi-Fi Development Board</p>
+                <p><strong>₹250</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="350">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Nano.jpg" alt="Arduino Nano">
+                <h3>Arduino Nano</h3>
+                <p>Compact ATmega328 Board</p>
+                <p><strong>₹350</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="1200">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Mega.jpg" alt="Arduino Mega">
+                <h3>Arduino Mega 2560</h3>
+                <p>ATmega2560 R3 Board</p>
+                <p><strong>₹1200</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="400">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/STM32.jpg" alt="STM32">
+                <h3>STM32F103C8T6</h3>
+                <p>Blue Pill ARM Cortex-M3</p>
+                <p><strong>₹400</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="1500">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Teensy.jpg" alt="Teensy">
+                <h3>Teensy 4.0</h3>
+                <p>High Performance ARM</p>
+                <p><strong>₹1500</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <!-- Sensors -->
+            <div class="card" data-price="80">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/DHT11.jpg" alt="DHT11">
+                <h3>DHT11 Sensor</h3>
+                <p>Temp & Humidity Sensor</p>
+                <p><strong>₹80</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="150">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/DHT22.jpg" alt="DHT22">
+                <h3>DHT22 Sensor</h3>
+                <p>High Precision T&H</p>
+                <p><strong>₹150</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="60">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/IR.jpg" alt="IR Sensor">
+                <h3>IR Proximity Sensor</h3>
+                <p>Obstacle Avoidance</p>
+                <p><strong>₹60</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="90">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/PIR.jpg" alt="PIR Sensor">
+                <h3>HC-SR501 PIR</h3>
+                <p>Motion Sensor Module</p>
+                <p><strong>₹90</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="120">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Gas.jpg" alt="Gas Sensor">
+                <h3>MQ-2 Gas Sensor</h3>
+                <p>Smoke/LPG/CO Detector</p>
+                <p><strong>₹120</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="40">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/LDR.jpg" alt="LDR">
+                <h3>LDR Module</h3>
+                <p>Light Sensor Module</p>
+                <p><strong>₹40</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="300">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/MPU6050.jpg" alt="MPU6050">
+                <h3>MPU6050</h3>
+                <p>Gyro + Accelerometer</p>
+                <p><strong>₹300</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="200">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Soil.jpg" alt="Soil Moisture">
+                <h3>Soil Moisture</h3>
+                <p>Hygrometer Sensor</p>
+                <p><strong>₹200</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="250">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Rain.jpg" alt="Rain Sensor">
+                <h3>Rain Sensor</h3>
+                <p>Raindrop Detection</p>
+                <p><strong>₹250</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <!-- Displays -->
+            <div class="card" data-price="180">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/LCD16x2.jpg" alt="LCD 16x2">
+                <h3>16x2 LCD</h3>
+                <p>Blue Backlight Display</p>
+                <p><strong>₹180</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="250">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/OLED.jpg" alt="OLED 0.96">
+                <h3>0.96" OLED</h3>
+                <p>I2C 128x64 Display</p>
+                <p><strong>₹250</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="50">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/7Seg.jpg" alt="7 Segment">
+                <h3>7-Segment Display</h3>
+                <p>Single Digit Red</p>
+                <p><strong>₹50</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="150">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/TM1637.jpg" alt="TM1637">
+                <h3>TM1637 Display</h3>
+                <p>4 Digit Clock Display</p>
+                <p><strong>₹150</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <!-- Modules -->
+            <div class="card" data-price="350">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/L298N.jpg" alt="L298N">
+                <h3>L298N Driver</h3>
+                <p>Dual H-Bridge Motor Drv</p>
+                <p><strong>₹350</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="250">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/HC05.jpg" alt="HC-05">
+                <h3>HC-05 Bluetooth</h3>
+                <p>Wireless Serial Module</p>
+                <p><strong>₹250</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="450">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/GSM.jpg" alt="GSM Module">
+                <h3>SIM800L GSM</h3>
+                <p>GPRS/GSM Module</p>
+                <p><strong>₹450</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="120">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/RTC.jpg" alt="RTC">
+                <h3>DS3231 RTC</h3>
+                <p>Real Time Clock</p>
+                <p><strong>₹120</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="80">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Buck.jpg" alt="Buck Converter">
+                <h3>LM2596</h3>
+                <p>Step Down Converter</p>
+                <p><strong>₹80</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="60">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Laser.jpg" alt="Laser Module">
+                <h3>Laser Diode</h3>
+                <p>650nm Red Laser 5V</p>
+                <p><strong>₹60</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <!-- Components -->
+            <div class="card" data-price="10">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Resistor10k.jpg" alt="Resistor Kit">
+                <h3>Resistor 10kΩ</h3>
+                <p>1/4W 5% (Pack of 10)</p>
+                <p><strong>₹10</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="10">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Resistor220.jpg" alt="Resistor 220">
+                <h3>Resistor 220Ω</h3>
+                <p>1/4W 5% (Pack of 10)</p>
+                <p><strong>₹10</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="20">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Cap10uF.jpg" alt="Capacitor 10uF">
+                <h3>Capacitor 10uF</h3>
+                <p>Electrolytic (Pack of 5)</p>
+                <p><strong>₹20</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="5">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/LEDRed.jpg" alt="LED Red">
+                <h3>Red LED</h3>
+                <p>5mm Diffused (5pcs)</p>
+                <p><strong>₹5</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="5">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/LEDGreen.jpg" alt="LED Green">
+                <h3>Green LED</h3>
+                <p>5mm Diffused (5pcs)</p>
+                <p><strong>₹5</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="15">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/BC547.jpg" alt="BC547">
+                <h3>BC547 Transistor</h3>
+                <p>NPN Gen Purpose (5pcs)</p>
+                <p><strong>₹15</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="50">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/NE555.jpg" alt="555 Timer">
+                <h3>NE555 Timer IC</h3>
+                <p>Precision Timer DIP-8</p>
+                <p><strong>₹50</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="60">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/LM358.jpg" alt="OpAmp">
+                <h3>LM358 Op-Amp</h3>
+                <p>Dual Op-Amp DIP-8</p>
+                <p><strong>₹60</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="40">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/7805.jpg" alt="Regulator">
+                <h3>7805 Regulator</h3>
+                <p>5V 1A Voltage Reg</p>
+                <p><strong>₹40</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+
+            <!-- Accessories -->
+            <div class="card" data-price="120">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Breadboard.jpg" alt="Breadboard">
+                <h3>Breadboard</h3>
+                <p>MB-102 830 Points</p>
+                <p><strong>₹120</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="100">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Jumper.jpg" alt="Jumper Wires">
+                <h3>Jumper Wires</h3>
+                <p>M-M 40pcs dupont</p>
+                <p><strong>₹100</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="50">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/BatteryClip.jpg" alt="Battery Clip">
+                <h3>9V Battery Clip</h3>
+                <p>With DC Jack</p>
+                <p><strong>₹50</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="80">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/DCMotor.jpg" alt="DC Motor">
+                <h3>DC Motor</h3>
+                <p>3V-6V Toy Motor</p>
+                <p><strong>₹80</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="30">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Button.jpg" alt="Push Button">
+                <h3>Push Button</h3>
+                <p>Tactile Switch (5pcs)</p>
+                <p><strong>₹30</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="40">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Switch.jpg" alt="Switch">
+                <h3>SPDT Switch</h3>
+                <p>Slide Switch (5pcs)</p>
+                <p><strong>₹40</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="150">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Pot.jpg" alt="Potentiometer">
+                <h3>Potentiometer</h3>
+                <p>10k Variable Resistor</p>
+                <p><strong>₹150</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="60">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Buzzer.jpg" alt="Buzzer">
+                <h3>Active Buzzer</h3>
+                <p>5V Continuous Beep</p>
+                <p><strong>₹60</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="20">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Diode.jpg" alt="Diode">
+                <h3>1N4007 Diode</h3>
+                <p>Rectifier (10pcs)</p>
+                <p><strong>₹20</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+            <div class="card" data-price="450">
+                <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">❤</button>
+                <img src="images/Iron.jpeg" alt="Soldering Iron">
+                <h3>Soldering Iron</h3>
+                <p>25W AC 220V</p>
+                <p><strong>₹450</strong></p>
+                <button class="btn-add">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="checkout-panel" id="cartPanel">
+        <h3>Your Shopping Cart</h3>
+        <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;">
+
+        <div id="cartItems" style="margin-bottom: 20px;">
+            <p style="text-align:center; color:#94a3b8; font-style:italic;">Your cart is empty.</p>
+        </div>
+
+        <div id="wishlistSection" style="margin-bottom: 20px; display: none;">
+            <h3>Your Wishlist</h3>
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 10px 0;">
+            <div id="wishlistItems"></div>
+        </div>
+
+        <div class="tracking-section">
+            <h4 style="margin-bottom: 10px;">Track Order</h4>
+            <div class="tracking-input-group">
+                <input type="text" id="trackingInput" class="tracking-input" placeholder="Order ID">
+                <button class="btn-track" onclick="trackOrder()">Track</button>
+            </div>
+            <div id="trackingResult"></div>
+        </div>
+
+        <div style="margin-top: auto;">
+            <p style="font-size: 1.1rem; font-weight: bold; display: flex; justify-content: space-between;">
+                Total Items: <span id="cartCount">0</span>
+            </p>
+            <p
+                style="font-size: 1.2rem; font-weight: 800; display: flex; justify-content: space-between; margin-bottom: 20px;">
+                Total Price: <span>₹<span id="cartTotal">0</span></span>
+            </p>
+
+            <button class="btn-add" style="width:100%; margin-bottom: 10px;">Checkout Now</button>
+            <button onclick="toggleCart()"
+                style="width:100%; border:none; background:none; cursor:pointer; color:#ef4444; font-weight: 500;">Close
+                Cart</button>
+        </div>
+    </div>
+
+    <!-- Zoom Product Modal -->
+    <div id="zoomModal" class="modal-overlay">
+        <div class="modal-zoom-content">
+            <div class="zoom-left">
+                <img id="zoomImg" src="" alt="Zoomed Product">
+            </div>
+            <div class="zoom-right">
+                <button class="modal-close" onclick="closeZoomModal()">&times;</button>
+                <h2 id="zoomTitle">Product Title</h2>
+                <p id="zoomPrice" class="zoom-price">₹0</p>
+                <div class="zoom-specs">
+                    <h4>Specifications</h4>
+                    <ul id="zoomSpecs">
+                        <!-- Specs populated via JS -->
+                    </ul>
+                </div>
+                <p id="zoomDesc" class="zoom-desc">Description</p>
+                <button class="btn-add zoom-btn" onclick="addToCartFromZoom()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <img src="images/logo.png" alt="ElectroMart Logo" class="logo-img">
+                    ELECTRO<span>MART</span>
+                </div>
+                <p>Leading the revolution in electronic components distribution for makers, engineers, and creators
+                    worldwide.</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="products.html">Components</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="datasheets.html">Datasheets</a></li>
+                        <li><a href="support.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="index.html">About Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 ElectroMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

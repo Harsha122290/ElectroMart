@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroMart | Next-Gen Components</title>
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.8.9/build/spline-viewer.js"></script>
+</head>
+
+<body class="home-body">
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo.png" alt="ElectroMart Logo" class="logo-img">
+            ELECTRO<span>MART</span>
+        </div>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="products.html">Components</a>
+            <a href="datasheets.html">Datasheets</a>
+            <a href="support.html">Support</a>
+        </nav>
+        <div class="nav-controls">
+            <button class="icon-btn" id="themeBtn" title="Toggle Dark Mode">☀️</button>
+            <button class="icon-btn" id="cartBtn" title="View Cart">
+                🛒
+                <span class="cart-badge">0</span>
+            </button>
+            <a href="login.html" class="btn-login-nav">Login</a>
+        </div>
+    </header>
+
+    <section class="hero hero-index">
+        <spline-viewer url="animations/scene (1).splinecode" id="heroSpline" logo-hidden="true"
+            style="position: absolute; top: 10%; left: -10%; width: 120%; height: 120%; z-index: 1;"></spline-viewer>
+
+        <!-- Title: Top Center -->
+        <div class="hero-title" style="z-index: 2; position: absolute; top: 120px; left: 0; width: 100%; text-align: center; pointer-events: none;">
+            <h1 style="font-family: 'Orbitron', sans-serif; font-size: 4rem; font-weight: 900; color: #ffffff; text-shadow: 0 0 20px rgba(59, 130, 246, 0.6); margin: 0; letter-spacing: 2px;">ELECTRO<span style="color: #3b82f6;">MART</span></h1>
+        </div>
+
+
+    </section>
+
+    <div class="checkout-panel" id="cartPanel">
+        <h3>Your Shopping Cart</h3>
+        <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;">
+
+        <div id="cartItems" style="margin-bottom: 20px;">
+            <!-- Cart Items injected here -->
+            <p style="text-align:center; color:#94a3b8; font-style:italic;">Your cart is empty.</p>
+        </div>
+
+        <!-- Wishlist Section -->
+        <div id="wishlistSection" style="margin-bottom: 20px; display: none;">
+            <h3>Your Wishlist</h3>
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 10px 0;">
+            <div id="wishlistItems">
+                <!-- Wishlist Items injected here -->
+            </div>
+        </div>
+
+        <div class="tracking-section">
+            <h4 style="margin-bottom: 10px;">Track Order</h4>
+            <div class="tracking-input-group">
+                <input type="text" id="trackingInput" class="tracking-input" placeholder="Order ID">
+                <button class="btn-track" onclick="trackOrder()">Track</button>
+            </div>
+            <div id="trackingResult"></div>
+        </div>
+
+        <div style="margin-top: auto;">
+            <p style="font-size: 1.1rem; font-weight: bold; display: flex; justify-content: space-between;">
+                Total Items: <span id="cartCount">0</span>
+            </p>
+            <p
+                style="font-size: 1.2rem; font-weight: 800; display: flex; justify-content: space-between; margin-bottom: 20px;">
+                Total Price: <span>₹<span id="cartTotal">0</span></span>
+            </p>
+
+            <button class="btn-add" style="width:100%; margin-bottom: 10px;">Checkout Now</button>
+            <button onclick="toggleCart()"
+                style="width:100%; border:none; background:none; cursor:pointer; color:#ef4444; font-weight: 500;">Close
+                Cart</button>
+        </div>
+    </div>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section">
+        <div class="section-header">
+            <h2>Why Choose ElectroMart?</h2>
+            <p>We empower makers and engineers with premium components and unparalleled service.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🚀</span>
+                <h3>Fast Shipping</h3>
+                <p>Get your components delivered within 24 hours across major cities.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🛡️</span>
+                <h3>Quality Verified</h3>
+                <p>Every component is tested for authenticity and performance.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">💡</span>
+                <h3>Expert Support</h3>
+                <p>Technical assistance from real engineers for your projects.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🔄</span>
+                <h3>Easy Returns</h3>
+                <p>7-day hassle-free return policy for defective items.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS PREVIEW -->
+    <section class="container" style="background: transparent;">
+        <div class="section-header">
+            <h2>Trending Components</h2>
+            <p>Discover what other creators are building with this week.</p>
+        </div>
+
+        <div class="product-grid">
+            <div class="card" data-price="450">
+                <img src="images/ESP32.jpg" alt="ESP32">
+                <h3>ESP32 Dev Module</h3>
+                <p>Wi-Fi + BT Dual-Core MCU</p>
+                <p><strong>₹450</strong></p>
+                <a href="products.html?q=ESP32 Dev Module" class="btn-add" style="text-decoration:none; display:inline-block;">View
+                    Details</a>
+            </div>
+
+            <div class="card" data-price="899">
+                <img src="images/Arduino.jpg" alt="Arduino">
+                <h3>Arduino Uno R3</h3>
+                <p>ATmega328P Microcontroller</p>
+                <p><strong>₹899</strong></p>
+                <a href="products.html?q=Arduino Uno R3" class="btn-add" style="text-decoration:none; display:inline-block;">View
+                    Details</a>
+            </div>
+
+            <div class="card" data-price="499">
+                <img src="images/ras.png" alt="Raspberry Pi Pico">
+                <h3>Raspberry Pi Pico</h3>
+                <p>RP2040 Dual Core ARM</p>
+                <p><strong>₹499</strong></p>
+                <a href="products.html?q=Raspberry Pi Pico" class="btn-add" style="text-decoration:none; display:inline-block;">View
+                    Details</a>
+            </div>
+
+            <div class="card" data-price="120">
+                <img src="images/sr04.jpeg" alt="Ultrasonic">
+                <h3>HC-SR04 Sensor</h3>
+                <p>Ultrasonic Distance Sensor</p>
+                <p><strong>₹120</strong></p>
+                <a href="products.html?q=HC-SR04 Sensor" class="btn-add" style="text-decoration:none; display:inline-block;">View
+                    Details</a>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="products.html" class="login-btn"
+                style="text-decoration: none; padding: 15px 40px; border-radius: 50px;">Explore Full Catalog</a>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="newsletter-section">
+        <div class="newsletter-content">
+            <h2>Join the Innovation</h2>
+            <p>Subscribe to our newsletter for exclusive deals, project tutorials, and new arrival alerts.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Thank You Modal -->
+    <div id="thankYouModal" class="modal-overlay">
+        <div class="modal-content" style="text-align: center; padding: 40px; border-radius: 20px;">
+            <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+            <h2 style="color: var(--text-main); margin-bottom: 15px;">Thank You!</h2>
+            <p style="color: var(--text-light); margin-bottom: 30px; font-size: 1.1rem;">
+                You have successfully subscribed to our newsletter.<br>
+                Get ready for the latest innovation updates!
+            </p>
+            <button onclick="closeThankYouModal()" class="btn-add"
+                style="width: auto; padding: 12px 40px;">Awesome</button>
+        </div>
+    </div>
+
+
+    <!-- Background Animation (Fixed) -->
+    <spline-viewer url="animations/retrofuturistic_circuit_loop.spline" class="bg-animation"
+        logo-hidden="true"></spline-viewer>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <img src="images/logo.png" alt="ElectroMart Logo" class="logo-img">
+                    ELECTRO<span>MART</span>
+                </div>
+                <p>Leading the revolution in electronic components distribution for makers, engineers, and creators
+                    worldwide.</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="products.html">Components</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="datasheets.html">Datasheets</a></li>
+                        <li><a href="support.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="index.html">About Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 ElectroMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

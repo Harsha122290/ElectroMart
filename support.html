@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support | ElectroMart</title>
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo.png" alt="ElectroMart Logo" class="logo-img">
+            ELECTRO<span>MART</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Components</a>
+            <a href="datasheets.html">Datasheets</a>
+            <a href="support.html" class="active">Support</a>
+        </nav>
+        <div class="nav-controls">
+            <button class="icon-btn" id="themeBtn" title="Toggle Dark Mode">☀️</button>
+            <button class="icon-btn" id="cartBtn" title="View Cart">
+                🛒
+                <span class="cart-badge">0</span>
+            </button>
+            <a href="login.html" class="btn-login-nav">Login</a>
+        </div>
+    </header>
+
+    <section class="hero subpage-hero">
+        <h1>Customer Support</h1>
+        <p>We are here to help with your orders and technical queries.</p>
+    </section>
+
+    <div class="container">
+        <div class="product-grid" style="grid-template-columns: 1fr 1fr;">
+            <!-- Contact Form -->
+            <div class="login-card" style="margin: 0; width: 100%; max-width: none;">
+                <h2>Contact Us</h2>
+                <p class="subtitle">Send us a message and we'll get back to you.</p>
+                <form onsubmit="event.preventDefault(); alert('Message sent! We will contact you shortly.');">
+                    <div class="input-group">
+                        <label>Your Name</label>
+                        <input type="text" class="login-input" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" class="login-input" placeholder="john@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Message</label>
+                        <textarea class="login-input" style="height: 120px; font-family: sans-serif;"
+                            placeholder="How can we help?" required></textarea>
+                    </div>
+                    <button type="submit" class="login-btn">Send Message</button>
+                </form>
+            </div>
+
+            <!-- FAQs -->
+            <div class="card" style="text-align: left;">
+                <h2>Frequently Asked Questions</h2>
+
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 5px; color: var(--primary);">Shipping Times?</h4>
+                    <p>We ship within 24 hours. Delivery takes 3-5 business days across the country.</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 5px; color: var(--primary);">Return Policy?</h4>
+                    <p>We accept returns for defective items within 7 days of delivery with original packaging.</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 5px; color: var(--primary);">Bulk Orders?</h4>
+                    <p>For orders over ₹10,000, please contact our sales team for special pricing.</p>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background: rgba(59, 130, 246, 0.1); border-radius: 12px;">
+                    <h4 style="margin: 0 0 10px 0;">Need immediate help?</h4>
+                    <p style="margin: 0;">Call us: <strong>+91 98765 43210</strong></p>
+                    <p style="margin: 0;">Email: <strong>support@electromart.com</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="checkout-panel" id="cartPanel">
+        <h3>Your Shopping Cart</h3>
+        <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;">
+
+        <div id="cartItems" style="margin-bottom: 20px;">
+            <p style="text-align:center; color:#94a3b8; font-style:italic;">Your cart is empty.</p>
+        </div>
+
+        <div id="wishlistSection" style="margin-bottom: 20px; display: none;">
+            <h3>Your Wishlist</h3>
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 10px 0;">
+            <div id="wishlistItems"></div>
+        </div>
+
+        <div class="tracking-section">
+            <h4 style="margin-bottom: 10px;">Track Order</h4>
+            <div class="tracking-input-group">
+                <input type="text" id="trackingInput" class="tracking-input" placeholder="Order ID">
+                <button class="btn-track" onclick="trackOrder()">Track</button>
+            </div>
+            <div id="trackingResult"></div>
+        </div>
+
+        <div style="margin-top: auto;">
+            <p style="font-size: 1.1rem; font-weight: bold; display: flex; justify-content: space-between;">
+                Total Items: <span id="cartCount">0</span>
+            </p>
+            <p
+                style="font-size: 1.2rem; font-weight: 800; display: flex; justify-content: space-between; margin-bottom: 20px;">
+                Total Price: <span>₹<span id="cartTotal">0</span></span>
+            </p>
+
+            <button class="btn-add" style="width:100%; margin-bottom: 10px;">Checkout Now</button>
+            <button onclick="toggleCart()"
+                style="width:100%; border:none; background:none; cursor:pointer; color:#ef4444; font-weight: 500;">Close
+                Cart</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <img src="images/logo.png" alt="ElectroMart Logo" class="logo-img">
+                    ELECTRO<span>MART</span>
+                </div>
+                <p>Leading the revolution in electronic components distribution for makers, engineers, and creators
+                    worldwide.</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="products.html">Components</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="datasheets.html">Datasheets</a></li>
+                        <li><a href="support.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="index.html">About Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 ElectroMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login | ElectroMart</title>
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css?v=3">
+    <style>
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .password-wrapper input {
+            padding-right: 40px; /* Space for the icon */
+        }
+        .password-toggle-btn {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #64748b;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+        }
+        .password-toggle-btn:hover {
+            color: #3b82f6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="images/logo.png" alt="ElectroMart Logo" class="logo-img">
+            ELECTRO<span>MART</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Components</a>
+            <a href="datasheets.html">Datasheets</a>
+            <a href="support.html">Support</a>
+        </nav>
+        <div class="nav-controls">
+            <button class="icon-btn" id="themeBtn" title="Toggle Dark Mode">☀️</button>
+            <a href="index.html" class="btn-login-nav" style="background:#3b82f6;">Home</a>
+        </div>
+    </header>
+
+    <section class="login-hero">
+        <h1>Welcome Back</h1>
+        <p>Log in to access your technical dashboard and project history.</p>
+    </section>
+
+    <main class="login-card">
+        <!-- Login Section -->
+        <div id="loginSection">
+            <h2>Secure Login</h2>
+            <p class="subtitle">Please enter your credentials below.</p>
+
+            <form id="authForm" action="http://127.0.0.1:8000/login/" method="POST">
+                <div class="input-group">
+                    <label>Registered Email</label>
+                    <input type="email" name="email" class="login-input" placeholder="engineer@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Security Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" name="password" id="loginPassword" class="login-input" placeholder="••••••••" required>
+                        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('loginPassword', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Authenticate</button>
+            </form>
+
+            <div class="form-footer">
+                <p>Don't have an account? <a href="#" onclick="showSignup(event)">Sign Up</a></p>
+                <p style="margin-top: 10px;"><a href="#" onclick="showForgot(event)">Forgot Password?</a></p>
+                <p style="margin-top: 15px; font-size: 0.9rem; border-top: 1px solid #eee; padding-top: 10px;">
+                    <a href="http://127.0.0.1:8000/custom-admin/" style="color: #64748b; font-weight: 600;">🔐 Login as Admin</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Signup Section -->
+        <div id="signupSection" style="display: none;">
+            <h2>Create Account</h2>
+            <p class="subtitle">Join ElectroMart community today.</p>
+
+            <form id="signupForm" action="http://127.0.0.1:8000/signup/" method="POST">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name" class="login-input" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" class="login-input" placeholder="john@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Create Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" name="password" id="signupPassword" class="login-input" placeholder="••••••••" required>
+                        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('signupPassword', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Create Account</button>
+            </form>
+
+            <div class="form-footer">
+                <p>Already have an account? <a href="#" onclick="showLogin(event)">Log In</a></p>
+            </div>
+        </div>
+
+        <!-- Forgot Password Section -->
+        <div id="forgotSection" style="display: none;">
+            <h2>Reset Password</h2>
+            <p class="subtitle">Securely reset your password using OTP.</p>
+
+            <!-- Step 1: Send OTP -->
+            <form id="sendOtpForm">
+                <div class="input-group">
+                    <label>Registered Email</label>
+                    <input type="email" id="forgotEmail" class="login-input" placeholder="engineer@example.com" required>
+                </div>
+                <button type="submit" class="login-btn" id="sendOtpBtn">Send OTP</button>
+            </form>
+
+            <!-- Step 2: Verify OTP & Reset -->
+            <form id="verifyOtpForm" style="display: none; margin-top: 20px;">
+                <div class="input-group">
+                    <label>Enter OTP</label>
+                    <input type="text" id="otpInput" class="login-input" placeholder="6-digit OTP" maxlength="6" required>
+                </div>
+                <div class="input-group">
+                    <label>New Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="newPassword" class="login-input" placeholder="New secure password" required>
+                        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('newPassword', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn" id="verifyOtpBtn">Reset Password</button>
+            </form>
+
+            <div class="form-footer">
+                <p>Remembered? <a href="#" onclick="showLogin(event)">Log In</a></p>
+            </div>
+        </div>
+    </main>
+
+
+    <footer class="footer" style="margin-top: auto; padding: 20px 0; background: transparent; border-top: 1px solid rgba(0,0,0,0.05);">
+        <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border: none;">
+            <p>&copy; 2024 ElectroMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Handle Send OTP
+        document.getElementById('sendOtpForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value;
+             const btn = document.getElementById('sendOtpBtn');
+            
+            btn.textContent = "Sending...";
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/send-otp/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert(data.message); // "OTP sent to your email"
+                    // Switch to Step 2
+                    document.getElementById('sendOtpForm').style.display = 'none';
+                    document.getElementById('verifyOtpForm').style.display = 'block';
+                } else {
+                    alert(data.message);
+                    btn.textContent = "Send OTP";
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Something went wrong. Please check your connection.");
+                 btn.textContent = "Send OTP";
+                 btn.disabled = false;
+            }
+        });
+
+        // Handle Verify OTP & Reset
+        document.getElementById('verifyOtpForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value;
+            const otp = document.getElementById('otpInput').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const btn = document.getElementById('verifyOtpBtn');
+            
+            btn.textContent = "Verifying...";
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/verify-otp-reset/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, otp: otp, new_password: newPassword })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert(data.message); // "Password updated successfully"
+                    location.reload(); // Reload to go back to login or refresh state
+                } else {
+                    alert(data.message);
+                    btn.textContent = "Reset Password";
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Something went wrong. Please check your connection.");
+                 btn.textContent = "Reset Password";
+                 btn.disabled = false;
+            }
+        });
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const iconSvg = btn.querySelector('svg');
+            
+            if (input.type === "password") {
+                input.type = "text";
+                // Switch to eye-off icon
+                iconSvg.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+            } else {
+                input.type = "password";
+                // Switch back to eye icon
+                iconSvg.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+            }
+        }
+    </script>
+</body>
+
+</html>
